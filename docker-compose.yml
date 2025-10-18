@@ -1,0 +1,15 @@
+version: "3"
+services:
+  selenium:
+    image: selenium/standalone-chrome:4.23.0
+    platform: linux/amd64
+    ports:
+      - "4444:4444"
+    shm_size: 2gb
+
+  tests:
+    build: .
+    depends_on:
+      - selenium
+    environment:
+      - JAVA_OPTS=-Dwebdriver.chrome.whitelistedIps=
